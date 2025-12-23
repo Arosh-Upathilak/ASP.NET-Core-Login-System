@@ -1,0 +1,29 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome to CookieAuthApp</h1>
+    <p class="lead">A simple cookie-based authentication application.</p>
+
+    @if (User.Identity != null && User.Identity.IsAuthenticated)
+    {
+        <div class="card mx-auto mt-4" style="max-width: 500px;">
+            <div class="card-header bg-success text-white">
+                <h4>User Details</h4>
+            </div>
+            <div class="card-body">
+                <p><strong>Name:</strong> @User.Identity.Name</p>
+                <p><strong>Email:</strong> @User.FindFirst(System.Security.Claims.ClaimTypes.Email)?.Value</p>
+                <p><strong>Role:</strong> @User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value</p>
+                <p><strong>User Role: </strong>@User.IsInRole("User")</p>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="mt-4">
+            <p>This is the home page. Use the navigation bar above to Login or Register.</p>
+        </div>
+    }
+</div>
